@@ -87,13 +87,13 @@ class Config:
     def read(self):
         self._groups.clear()
 
-        pathes = []
-        pathes += GLib.get_system_data_dirs()
-        pathes += GLib.get_system_config_dirs()
-        pathes.append(os.path.dirname(os.path.dirname(self._output_path)))
+        paths = []
+        paths += GLib.get_system_data_dirs()
+        paths += GLib.get_system_config_dirs()
+        paths.append(os.path.dirname(os.path.dirname(self._output_path)))
 
         files = []
-        for path in pathes:
+        for path in paths:
             files += sorted(iglob(os.path.join(path, self._base_dir,
                                                self._base_name + '.d', '*.conf')))
             files.append(os.path.join(path, self._base_dir, self._base_name))
